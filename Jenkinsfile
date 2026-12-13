@@ -24,9 +24,7 @@ pipeline {
               "${scannerHome}/bin/sonar-scanner" \
                 -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
                 -Dsonar.sources=. \
-                -Dsonar.javascript.exclusions=**/* \
-                -Dsonar.typescript.exclusions=**/* \
-                -Dsonar.css.exclusions=**/*
+                -Dsonar.scanner.skipJsts=true
             """
           }
         }
