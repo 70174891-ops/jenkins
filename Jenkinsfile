@@ -1,10 +1,6 @@
 pipeline {
   agent any
 
-  tools {
-    scanner 'sonar-scanner'
-  }
-
   environment {
     SONAR_PROJECT_KEY = 'devops-webapp'
     DOCKER_IMAGE      = 'rayanullah1212/devops-webapp'
@@ -22,11 +18,14 @@ pipeline {
     stage('SonarQube Analysis') {
       steps {
         withSonarQubeEnv('sonarqube-server') {
-          sh """
-            sonar-scanner \
-              -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
-              -Dsonar.sources=.
-          """
+          script {
+            def scannerHome = tool 'sonar-scanner'
+            sh """
+              "${scannerHome}/bin/sonar-scanner" \
+                -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+                -Dsonar.sources=.
+            """
+          }
         }
       }
     }
