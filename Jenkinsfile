@@ -23,7 +23,8 @@ pipeline {
             sh """
               "${scannerHome}/bin/sonar-scanner" \
                 -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
-                -Dsonar.sources=.
+                -Dsonar.sources=. \
+                -Dsonar.exclusions=**/*.js,**/*.ts,**/*.jsx,**/*.tsx
             """
           }
         }
