@@ -1,6 +1,10 @@
 pipeline {
   agent any
 
+  tools {
+    scanner 'sonar-scanner'
+  }
+
   environment {
     SONAR_PROJECT_KEY = 'devops-webapp'
     DOCKER_IMAGE      = 'rayanullah1212/devops-webapp'
