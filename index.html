@@ -1,23 +1,151 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Simple Web Page</title>
+    <title>CI/CD Automation Project</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 25px;
+        }
+
+        header h1 {
+            color: #38bdf8;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .hero {
+            padding: 100px 20px;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .features {
+            padding: 40px 20px;
+            background: #1e293b;
+        }
+
+        .features h2 {
+            margin-bottom: 25px;
+        }
+
+        .card {
+            display: inline-block;
+            background: #334155;
+            padding: 25px;
+            margin: 10px;
+            border-radius: 10px;
+            width: 220px;
+        }
+
+        footer {
+            padding: 25px;
+            background: #020617;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Welcome to My Website111</h1>
-    <p>This is a simple paragraph on my first web page.</p>
+    <header>
+        <h1>CI/CD Automation</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
 
-    <h2>Things to Include</h2>
-    <ul>
-        <li>Headings and paragraphs</li>
-        <li>Lists and links</li>
-        <li>Images</li>
-    </ul>
+    <section class="hero">
+        <h2>Welcome to My DevOps Project</h2>
 
-    <p>Learn more at <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a>.</p>
+        <p>
+            Learn Continuous Integration and
+            Continuous Deployment with GitHub Actions.
+        </p>
+
+        <button onclick="alert('Welcome to CI/CD Project!')">
+            Get Started
+        </button>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Our CI/CD Features</h2>
+
+        <div class="card">
+            <h3>HTML</h3>
+            <p>Website Development</p>
+        </div>
+
+        <div class="card">
+            <h3>GitHub</h3>
+            <p>Code Management</p>
+        </div>
+
+        <div class="card">
+            <h3>Automation</h3>
+            <p>Automatic Deployment</p>
+        </div>
+    </section>
+
+    <section class="hero" id="about">
+        <h2>About Project</h2>
+        <p>
+            This project demonstrates an automated
+            CI/CD pipeline using GitHub Actions.
+        </p>
+    </section>
+
+    <footer>
+        <p>My HTML CI/CD Project | 2026</p>
+    </footer>
 
 </body>
 </html>
