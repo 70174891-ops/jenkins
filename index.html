@@ -1,23 +1,2819 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Simple Web Page</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHEWRA PURE | Unrefined Himalayan Pink Salt & Global Export</title>
+  <meta name="description" content="Pure, unrefined Himalayan Pink Salt sourced directly from the ancient Khewra Mines in the Salt Range, Pakistan. Wholesale, private label OEM, and retail export." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF8F6;
+      --bg-blush-light: #FDECEF;
+      --bg-blush-soft: #F8C8DC;
+      --bg-white: #FFFFFF;
+
+      --accent-terracotta: #C86D73;
+      --accent-deep: #A84A50;
+      --accent-dark-wine: #3B1D21;
+
+      --text-charcoal: #2B2B2B;
+      --text-muted: #5E5656;
+      --text-light: #8C8181;
+
+      --border-warm: #EFE6E4;
+      --border-blush: #F3D6DC;
+
+      --shadow-soft: 0 10px 30px -5px rgba(168, 74, 80, 0.08);
+      --shadow-card: 0 12px 32px -8px rgba(43, 43, 43, 0.07);
+      --shadow-elevated: 0 24px 48px -12px rgba(59, 29, 33, 0.16);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-cream);
+      color: var(--text-charcoal);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: var(--font-heading);
+      color: var(--text-charcoal);
+      line-height: 1.2;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-smooth);
+    }
+
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: var(--transition-smooth);
+    }
+
+    /* ==========================================================================
+       3. UTILITY & LAYOUT CLASSES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-padding {
+      padding: 5.5rem 0;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      background-color: var(--bg-blush-light);
+      border: 1px solid var(--border-blush);
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 650px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-pill);
+      transition: var(--transition-smooth);
+      min-height: 46px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-deep));
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(168, 74, 80, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(168, 74, 80, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-white);
+      color: var(--accent-deep);
+      border: 1.5px solid var(--accent-terracotta);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-blush-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-outline-light:hover {
+      background-color: #FFFFFF;
+      color: var(--accent-deep);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       4. STICKY NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: rgba(250, 248, 246, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-warm);
+      transition: var(--transition-smooth);
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 6px 24px rgba(43, 43, 43, 0.06);
+      background-color: rgba(255, 255, 255, 0.96);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-charcoal);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--bg-blush-soft), var(--accent-terracotta));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 12px rgba(200, 109, 115, 0.3);
+    }
+
+    .brand-logo span {
+      color: var(--accent-deep);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.85rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-charcoal);
+      position: relative;
+      padding: 0.3rem 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-terracotta);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-deep);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .cart-toggle-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-blush-light);
+      border: 1px solid var(--border-blush);
+      color: var(--accent-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .cart-toggle-btn:hover {
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-deep);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFFFFF;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+      background-color: var(--bg-white);
+      color: var(--text-charcoal);
+      font-size: 1.25rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Dropdown Drawer */
+    .mobile-nav-panel {
+      display: none;
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 1.25rem 1.5rem 1.75rem;
+    }
+
+    .mobile-nav-panel.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      padding: 0.5rem 0;
+      font-weight: 600;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--bg-cream);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      background-image: linear-gradient(
+          105deg,
+          rgba(43, 24, 27, 0.86) 0%,
+          rgba(78, 36, 41, 0.74) 55%,
+          rgba(168, 74, 80, 0.45) 100%
+        ),
+        url('https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #FFFFFF;
+      padding: 5rem 0;
+    }
+
+    .hero-content {
+      max-width: 740px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(253, 236, 239, 0.16);
+      border: 1px solid rgba(248, 200, 220, 0.45);
+      backdrop-filter: blur(8px);
+      color: #FDECEF;
+      padding: 0.45rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      color: #FFFFFF;
+      font-size: clamp(2.45rem, 5.2vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero h1 span {
+      color: var(--bg-blush-soft);
+      font-style: italic;
+    }
+
+    .hero-subheadline {
+      font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2.1rem;
+      max-width: 630px;
+      line-height: 1.7;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .hero-badge-item i {
+      color: var(--bg-blush-soft);
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       6. ABOUT & ORIGIN STORY
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-media {
+      position: relative;
+    }
+
+    .about-main-img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .about-floating-card {
+      position: absolute;
+      bottom: -24px;
+      right: -20px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-blush);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.6rem;
+      box-shadow: var(--shadow-soft);
+      max-width: 260px;
+    }
+
+    .about-floating-card .year-tag {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .about-floating-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+    }
+
+    .origin-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.75rem 0 2rem;
+    }
+
+    .origin-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-charcoal);
+    }
+
+    .origin-point i {
+      color: var(--accent-terracotta);
+      margin-top: 0.2rem;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .metric-box h3 {
+      font-size: 1.85rem;
+      color: var(--accent-deep);
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-box span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       7. INTERACTIVE PRODUCT CATALOG
+       ========================================================================== */
+    .catalog-section {
+      background-color: var(--bg-blush-light);
+      border-top: 1px solid var(--border-blush);
+      border-bottom: 1px solid var(--border-blush);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 2.25rem 0 3rem;
+    }
+
+    .filter-btn {
+      padding: 0.65rem 1.4rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-white);
+      color: var(--text-charcoal);
+      border: 1px solid var(--border-blush);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-terracotta);
+      color: var(--accent-deep);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-deep);
+      color: #FFFFFF;
+      border-color: var(--accent-deep);
+      box-shadow: 0 6px 16px rgba(168, 74, 80, 0.25);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition-smooth);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-elevated);
+      border-color: var(--bg-blush-soft);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      background-color: var(--bg-cream);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .product-cat-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--accent-deep);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .product-body {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .variant-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      margin-bottom: 0.45rem;
+    }
+
+    .variant-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .variant-pill {
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      color: var(--text-charcoal);
+    }
+
+    .variant-pill.selected {
+      background-color: var(--bg-blush-light);
+      border-color: var(--accent-terracotta);
+      color: var(--accent-deep);
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .product-price-wrap small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-light);
+    }
+
+    .product-price {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+    }
+
+    .add-to-cart-btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: var(--accent-deep);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       8. HEALTH & MINERAL BENEFITS GRID
+       ========================================================================== */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
+      margin-top: 3rem;
+    }
+
+    .benefit-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.65rem;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition-smooth);
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--bg-blush-soft);
+    }
+
+    .benefit-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background-color: var(--bg-blush-light);
+      color: var(--accent-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .benefit-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. B2B / WHOLESALE & PRIVATE LABEL SECTION
+       ========================================================================== */
+    .b2b-section {
+      background: linear-gradient(145deg, #3B1D21 0%, #59292F 60%, #7C373E 100%);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .b2b-section .section-eyebrow {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(248, 200, 220, 0.35);
+      color: var(--bg-blush-soft);
+    }
+
+    .b2b-section .section-title {
+      color: #FFFFFF;
+    }
+
+    .b2b-section .section-subtitle {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .b2b-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .b2b-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+    }
+
+    .b2b-feature {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+
+    .b2b-feature i {
+      font-size: 1.35rem;
+      color: var(--bg-blush-soft);
+      margin-bottom: 0.85rem;
+    }
+
+    .b2b-feature h4 {
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .b2b-feature p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .b2b-spec-panel {
+      background-color: var(--bg-white);
+      color: var(--text-charcoal);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .b2b-spec-panel h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .b2b-spec-panel > p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .cert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: var(--bg-blush-light);
+      color: var(--accent-deep);
+      border: 1px solid var(--border-blush);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .moq-box {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .moq-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 0.35rem 0;
+    }
+
+    .moq-row:not(:last-child) {
+      border-bottom: 1px dashed var(--border-warm);
+    }
+
+    .moq-row strong {
+      color: var(--accent-deep);
+    }
+
+    /* ==========================================================================
+       10. TESTIMONIALS & FAQ ACCORDION
+       ========================================================================== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin: 2.75rem 0 4.5rem;
+    }
+
+    .testimonial-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stars {
+      color: #E5A93B;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-quote {
+      font-size: 0.96rem;
+      color: var(--text-charcoal);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .client-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .client-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-blush-light);
+      color: var(--accent-deep);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .client-info h4 {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .client-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-wrapper {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .faq-list {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .faq-item.active {
+      border-color: var(--accent-terracotta);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-charcoal);
+    }
+
+    .faq-question i {
+      color: var(--accent-terracotta);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 260px;
+      padding: 0 1.5rem 1.4rem;
+    }
+
+    /* ==========================================================================
+       11. CONTACT & BULK QUOTE FORM
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--bg-blush-light);
+      border-top: 1px solid var(--border-blush);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin: 2rem 0;
+    }
+
+    .contact-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-blush);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--bg-blush-light);
+      color: var(--accent-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-card h4 {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-card p, .contact-card a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .whatsapp-btn {
+      background-color: #1F8E52;
+      color: #FFFFFF;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(31, 142, 82, 0.22);
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #187342;
+      transform: translateY(-2px);
+    }
+
+    .quote-form-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--text-charcoal);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-warm);
+      background-color: var(--bg-cream);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: var(--text-charcoal);
+      transition: var(--transition-smooth);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-terracotta);
+      background-color: var(--bg-white);
+      box-shadow: 0 0 0 4px rgba(200, 109, 115, 0.12);
+    }
+
+    .form-control.invalid {
+      border-color: #D9383A;
+      background-color: #FFF7F7;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 0.78rem;
+      color: #D9383A;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       12. FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: #231618;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 4.5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 0.9fr 1.2fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer .brand-logo {
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+
+    .footer .brand-logo span {
+      color: var(--bg-blush-soft);
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 1.35rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .social-links a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .social-links a:hover {
+      background-color: var(--accent-terracotta);
+    }
+
+    .footer h4 {
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1.15rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--bg-blush-soft);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+    }
+
+    .newsletter-form input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ==========================================================================
+       13. SLIDE-OUT CART / QUOTE DRAWER & MODALS
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 22, 24, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background-color: var(--bg-white);
+      z-index: 1010;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 1.4rem 1.6rem;
+      border-bottom: 1px solid var(--border-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h3 {
+      font-size: 1.35rem;
+    }
+
+    .close-drawer-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--bg-cream);
+      color: var(--text-charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      background-color: var(--bg-cream);
+      padding: 0.35rem;
+      margin: 1rem 1.6rem 0;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-warm);
+    }
+
+    .mode-btn {
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active {
+      background-color: var(--bg-white);
+      color: var(--accent-deep);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 3.5rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .cart-empty i {
+      font-size: 2.75rem;
+      color: var(--bg-blush-soft);
+      margin-bottom: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .cart-item img {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .cart-item-variant {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .qty-stepper button {
+      width: 28px;
+      height: 28px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+    }
+
+    .qty-stepper span {
+      padding: 0 0.65rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .drawer-footer {
+      padding: 1.35rem 1.6rem;
+      border-top: 1px solid var(--border-warm);
+      background-color: var(--bg-cream);
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Confirmation Modal & Toast */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 22, 24, 0.65);
+      backdrop-filter: blur(5px);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background-color: var(--bg-white);
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-elevated);
+      transform: scale(0.94);
+      transition: var(--transition-smooth);
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: var(--bg-blush-light);
+      color: var(--accent-deep);
+      font-size: 1.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+
+    .toast-notification {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #2B2B2B;
+      color: #FFFFFF;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      z-index: 1300;
+      opacity: 0;
+      transition: all 0.35s ease;
+    }
+
+    .toast-notification.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: flex;
+      }
+      .about-grid,
+      .b2b-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .product-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .section-padding {
+        padding: 4rem 0;
+      }
+      .nav-actions .btn-primary {
+        display: none;
+      }
+      .about-main-img {
+        height: 360px;
+      }
+      .about-floating-card {
+        position: static;
+        max-width: 100%;
+        margin-top: 1rem;
+      }
+      .product-grid,
+      .benefits-grid,
+      .testimonials-grid,
+      .b2b-cards,
+      .form-row,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-strip {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .quote-form-card {
+        padding: 1.75rem 1.35rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <h1>Welcome to My Website111</h1>
-    <p>This is a simple paragraph on my first web page.this is the first web page of rayan ullah </p>
+  <!-- ========================================================================
+       1. STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="Khewra Pure Home">
+        <div class="brand-icon"><i class="fa-solid fa-gem"></i></div>
+        KHEWRA <span>PURE</span>
+      </a>
 
-    <h2>Things to Include</h2>
-    <ul>
-        <li>Headings and paragraphs</li>
-        <li>Lists and links</li>
-        <li>Images</li>
-    </ul>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About & Origin</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#wholesale">Wholesale / Export</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-    <p>Learn more at <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a>.</p>
+      <div class="nav-actions">
+        <button class="cart-toggle-btn" id="openCartBtn" aria-label="Open Cart and Inquiry List">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
 
+        <a href="#contact" class="btn btn-primary">Request Bulk Quote</a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">About & Origin</a></li>
+        <li><a href="#products" class="mobile-nav-link">Products</a></li>
+        <li><a href="#benefits" class="mobile-nav-link">Benefits</a></li>
+        <li><a href="#wholesale" class="mobile-nav-link">Wholesale / Export</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary mobile-nav-link" style="width: 100%;">Request Bulk Quote</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO SECTION
+       ======================================================================== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <i class="fa-solid fa-mountain"></i> Direct Source • Salt Range, Pakistan
+        </div>
+
+        <h1>
+          Pure, Unrefined <span>Himalayan Pink Salt</span> — Direct from the Khewra Mines
+        </h1>
+
+        <p class="hero-subheadline">
+          Hand-extracted from 250-million-year-old crystalline deposits beneath the Himalayan foothills. Exporting pharmaceutical-grade edible salt, artisanal spa goods, and private-label retail lines to 45+ countries worldwide.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#products" class="btn btn-primary">
+            <i class="fa-solid fa-sparkles"></i> Explore Products
+          </a>
+          <a href="#wholesale" class="btn btn-outline-light">
+            <i class="fa-solid fa-ship"></i> Wholesale Inquiry
+          </a>
+        </div>
+
+        <div class="hero-badges">
+          <div class="hero-badge-item">
+            <i class="fa-solid fa-leaf"></i>
+            <span>100% Natural & Unrefined</span>
+          </div>
+          <div class="hero-badge-item">
+            <i class="fa-solid fa-atom"></i>
+            <span>84+ Trace Minerals</span>
+          </div>
+          <div class="hero-badge-item">
+            <i class="fa-solid fa-shield-check"></i>
+            <span>ISO 22000 & HACCP Certified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. ABOUT & ORIGIN STORY
+       ======================================================================== -->
+  <section class="section-padding" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-media">
+          <img
+            src="https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=1000&q=85"
+            alt="Raw crystalline Himalayan pink salt chunks from Khewra mines"
+            class="about-main-img"
+            onerror="this.src='https://placehold.co/800x600/FDECEF/A84A50?text=Khewra+Salt+Mines'"
+          />
+          <div class="about-floating-card">
+            <span class="year-tag">250M+ Years</span>
+            <p>Formed from ancient evaporated Jurassic oceans, sealed beneath volcanic ash away from modern pollutants.</p>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <span class="section-eyebrow">Our Heritage & Provenance</span>
+          <h2 class="section-title">From the Heart of the Ancient Salt Range</h2>
+          <p>
+            Nestled in the foothills of Punjab, Pakistan, the historic <strong>Khewra Salt Mines</strong> hold the world’s purest reserves of primordial pink halite. Unlike heavily processed sea or table salts, Khewra Pure is harvested without chemical bleaching, anti-caking agents, or thermal refining.
+          </p>
+          <p>
+            Our ethical room-and-pillar mining teams hand-select veins rich in natural iron oxide, magnesium, potassium, and calcium—delivering signature rose-quartz hues and crisp mineral flavor straight from our ISO-certified processing facility to global ports.
+          </p>
+
+          <div class="origin-highlights">
+            <div class="origin-point">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Ethical Hand-Selection</span>
+            </div>
+            <div class="origin-point">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Zero Microplastics or Bleaching</span>
+            </div>
+            <div class="origin-point">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Batch-Specific Lab COA</span>
+            </div>
+            <div class="origin-point">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Direct Mine-to-Port Logistics</span>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-box">
+              <h3>45+</h3>
+              <span>Countries Exported</span>
+            </div>
+            <div class="metric-box">
+              <h3>100%</h3>
+              <span>Hand-Selected Veins</span>
+            </div>
+            <div class="metric-box">
+              <h3>84+</h3>
+              <span>Natural Trace Minerals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. INTERACTIVE PRODUCT CATALOG (WITH CATEGORY FILTER)
+       ======================================================================== -->
+  <section class="section-padding catalog-section" id="products">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-eyebrow">Export & Retail Catalog</span>
+        <h2 class="section-title">Artisanal & Industrial Salt Collections</h2>
+        <p class="section-subtitle mx-auto">
+          Select a packaging weight or bulk grade on any product below to view live unit pricing and add items to your sample order or wholesale quote list.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-bar" role="tablist" aria-label="Product Categories">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="edible">Edible Salt</button>
+        <button class="filter-btn" data-filter="bath">Bath & Spa</button>
+        <button class="filter-btn" data-filter="lamps">Salt Lamps</button>
+        <button class="filter-btn" data-filter="wholesale">Wholesale / Industrial</button>
+      </div>
+
+      <!-- Product Cards Container (Rendered via JavaScript) -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. HEALTH & MINERAL BENEFITS GRID
+       ======================================================================== -->
+  <section class="section-padding" id="benefits">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-eyebrow">Holistic Mineral Science</span>
+        <h2 class="section-title">Why Discerning Brands Choose Khewra Pink Salt</h2>
+        <p class="section-subtitle mx-auto">
+          Preserved in its raw crystalline matrix, authentic Himalayan pink salt offers unmatched culinary, therapeutic, and wellness properties.
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fa-solid fa-gem"></i></div>
+          <h3>84+ Bio-Available Trace Minerals</h3>
+          <p>Naturally rich in magnesium, potassium, calcium, and iron—the essential minerals responsible for its delicate blush hue and complex umami taste.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fa-solid fa-droplet"></i></div>
+          <h3>Electrolyte & Hydration Balance</h3>
+          <p>Unrefined sodium paired with natural ionic electrolytes supports cellular hydration, nerve signaling, and post-workout recovery without harsh salinity.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fa-solid fa-spa"></i></div>
+          <h3>Air Purification & Relaxation</h3>
+          <p>Hygroscopic salt crystals and warm amber salt lamps attract ambient moisture, neutralize airborne allergens, and create tranquil spa sanctuaries.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fa-solid fa-seedling"></i></div>
+          <h3>Zero Chemical Additives</h3>
+          <p>Completely free from sodium silicoaluminate, dextrose, bleaching agents, and modern marine microplastics found in refined table salts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. B2B / WHOLESALE & PRIVATE LABEL SECTION
+       ======================================================================== -->
+  <section class="section-padding b2b-section" id="wholesale">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-eyebrow">Global Trade & OEM Division</span>
+        <h2 class="section-title">Private Label & Bulk Export Solutions</h2>
+        <p class="section-subtitle mx-auto">
+          End-to-end turnkey manufacturing for gourmet food brands, spa retailers, supermarket chains, and industrial distributors across North America, Europe, and the GCC.
+        </p>
+      </div>
+
+      <div class="b2b-grid">
+        <div class="b2b-cards">
+          <div class="b2b-feature">
+            <i class="fa-solid fa-tags"></i>
+            <h4>Turnkey Private Labeling (OEM)</h4>
+            <p>Custom brand printing, barcode labeling, nutritional panels, and multi-language regulatory compliance tailored to your target market.</p>
+          </div>
+
+          <div class="b2b-feature">
+            <i class="fa-solid fa-box-open"></i>
+            <h4>Custom Retail & Bulk Packaging</h4>
+            <p>Refillable glass/ceramic grinders, kraft stand-up pouches, shaker jars, gift boxes, and 25kg / 50kg / 1000kg jumbo woven PP sacks.</p>
+          </div>
+
+          <div class="b2b-feature">
+            <i class="fa-solid fa-microscope"></i>
+            <h4>Optical Color & Mesh Sorting</h4>
+            <p>Precision grain sizing from extra-fine powder (0.2mm) to coarse grinder crystals (2–5mm) and solid culinary blocks.</p>
+          </div>
+
+          <div class="b2b-feature">
+            <i class="fa-solid fa-ship"></i>
+            <h4>FOB Karachi & CIF Worldwide</h4>
+            <p>Seamless 20ft & 40ft container loading with fumigation certificates, Certificate of Origin, and SGS/Intertek inspection support.</p>
+          </div>
+        </div>
+
+        <div class="b2b-spec-panel">
+          <h3>Export Compliance & MOQs</h3>
+          <p>Every shipment is backed by international food-safety documentation and batch-level heavy-metal testing.</p>
+
+          <div class="cert-badges">
+            <span class="cert-badge"><i class="fa-solid fa-check"></i> FDA Registered</span>
+            <span class="cert-badge"><i class="fa-solid fa-check"></i> ISO 22000</span>
+            <span class="cert-badge"><i class="fa-solid fa-check"></i> HACCP</span>
+            <span class="cert-badge"><i class="fa-solid fa-check"></i> Halal Certified</span>
+            <span class="cert-badge"><i class="fa-solid fa-check"></i> Kosher</span>
+            <span class="cert-badge"><i class="fa-solid fa-check"></i> BRCGS Grade A</span>
+          </div>
+
+          <div class="moq-box">
+            <div class="moq-row">
+              <span>Bulk Sacks (25kg / 50kg):</span>
+              <strong>1 Pallet (1,000 kg)</strong>
+            </div>
+            <div class="moq-row">
+              <span>Private Label Retail Units:</span>
+              <strong>500 Jars / Pouches</strong>
+            </div>
+            <div class="moq-row">
+              <span>20ft FCL Container Load:</span>
+              <strong>24 – 26 Metric Tons</strong>
+            </div>
+            <div class="moq-row">
+              <span>Lead Time (Production):</span>
+              <strong>10 – 18 Working Days</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="prefillB2BBtn" style="width: 100%;">
+            <i class="fa-solid fa-file-invoice-dollar"></i> Request B2B Price List & Samples
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. CUSTOMER TESTIMONIALS & FAQ ACCORDION
+       ======================================================================== -->
+  <section class="section-padding" id="reviews">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-eyebrow">Trusted Worldwide</span>
+        <h2 class="section-title">What Our Global Partners & Buyers Say</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              “Khewra Pure has supplied our gourmet private-label salt grinders for three years. Their optical sorting ensures consistent rosy-pink color across every 20ft container, and their FDA documentation is spotless.”
+            </p>
+          </div>
+          <div class="client-meta">
+            <div class="client-avatar">EM</div>
+            <div class="client-info">
+              <h4>Elena Morales</h4>
+              <span>Head of Procurement, TerraSpice Foods (USA)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              “We import both rose-infused bath salts and hand-carved Himalayan lamps for our wellness boutiques across Munich and Vienna. Packaging durability and customer feedback have been extraordinary.”
+            </p>
+          </div>
+          <div class="client-meta">
+            <div class="client-avatar">LK</div>
+            <div class="client-info">
+              <h4>Lukas Kaufmann</h4>
+              <span>Founder, AlpinSpa Botanics (Germany)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+              “Reliable CIF Jebel Ali deliveries, transparent batch COAs, and remarkably clean grain uniformity. Khewra Pure is easily our most dependable raw ingredient exporter in South Asia.”
+            </p>
+          </div>
+          <div class="client-meta">
+            <div class="client-avatar">TA</div>
+            <div class="client-info">
+              <h4>Tariq Al-Mansoori</h4>
+              <span>Supply Chain Director, Oasis Provisions (UAE)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="faq-wrapper">
+        <div class="text-center">
+          <span class="section-eyebrow">Export & Product FAQs</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item active">
+            <button class="faq-question" aria-expanded="true">
+              <span>How do you verify the authenticity and purity of your Khewra Himalayan Salt?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Every production lot is mined directly from the Salt Range in Khewra, Pakistan, and accompanied by a Certificate of Origin (COO) and a third-party Laboratory Certificate of Analysis (COA) verifying 98.5%+ NaCl purity, 84+ trace minerals, and zero heavy-metal contamination.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What international shipping terms (Incoterms) and payment methods do you support?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              We offer EXW, FOB (Karachi Port), CFR, and CIF delivery to any major global seaport or air cargo hub. For wholesale orders, we accept Irrevocable L/C at sight and T/T (30% advance upon proforma invoice, 70% against copy of Bill of Lading). Retail samples can be shipped via DHL/FedEx Express.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What is the shelf life of unrefined Himalayan pink salt?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Pure crystalline Himalayan salt is naturally antimicrobial and geologically stable with an indefinite shelf life when stored in a cool, dry environment. For retail compliance, we print a standard 5-year best-before date on food-grade packaging.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Can we order custom private-label packaging with our own brand artwork?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Yes! Our in-house packaging studio supports custom die-line templates for stand-up pouches, glass grinders, cardboard canisters, and woven bulk bags starting from 500 retail units or 1 metric ton bulk.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. CONTACT & BULK QUOTE FORM
+       ======================================================================== -->
+  <section class="section-padding contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <span class="section-eyebrow">Direct Export Desk</span>
+          <h2 class="section-title">Request a Custom Bulk Quote or Sample Kit</h2>
+          <p style="color: var(--text-muted);">
+            Speak directly with our export specialists for FOB/CIF container rates, private label die-lines, or sample courier dispatch within 24 hours.
+          </p>
+
+          <div class="contact-info-cards">
+            <div class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+              <div>
+                <h4>Global Export Inquiries</h4>
+                <a href="mailto:export@khewrasalt.com">export@khewrasalt.com</a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h4>Processing Plant & Export Office</h4>
+                <p>Mine Road, Khewra Salt Range (Jhelum) & Gulberg III Export Hub, Lahore, Pakistan</p>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <h4>Export Desk Hours</h4>
+                <p>Mon – Sat: 09:00 AM – 07:00 PM (PKT / GMT+5)</p>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="https://wa.me/923008452910?text=Hello%20Khewra%20Pure%20Export%20Team%2C%20I%20would%20like%20to%20inquire%20about%20Himalayan%20Pink%20Salt."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn whatsapp-btn"
+          >
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i> Chat with Export Desk on WhatsApp
+          </a>
+        </div>
+
+        <!-- Validated Quote / Contact Form -->
+        <div class="quote-form-card">
+          <h3 style="font-size: 1.55rem; margin-bottom: 0.35rem;">Send Your Inquiry</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            Fill in your requirements below and we will send a detailed proforma quotation.
+          </p>
+
+          <form id="quoteForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" class="form-control" placeholder="e.g., Sarah Jenkins" required />
+                <span class="error-msg" id="nameError">Please enter your full name.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="workEmail">Business / Personal Email *</label>
+                <input type="email" id="workEmail" class="form-control" placeholder="name@company.com" required />
+                <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="companyCountry">Company & Destination Country *</label>
+                <input type="text" id="companyCountry" class="form-control" placeholder="e.g., Nordic Foods, Sweden" required />
+                <span class="error-msg" id="companyError">Please enter your company or country.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryType">Order / Inquiry Type</label>
+                <select id="inquiryType" class="form-control">
+                  <option value="Wholesale / Bulk Export (1+ Ton)">Wholesale / Bulk Export (1+ Ton)</option>
+                  <option value="Private Label / OEM Packaging">Private Label / OEM Packaging</option>
+                  <option value="Retail Sample Pack Order">Retail Sample Pack Order</option>
+                  <option value="Salt Lamps & Spa Decor">Salt Lamps & Spa Decor</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="quoteMessage">Product Specifications, Grain Size & Estimated Volume *</label>
+              <textarea
+                id="quoteMessage"
+                rows="4"
+                class="form-control"
+                placeholder="Tell us the products, grain size (fine/coarse), packaging preference, and target port..."
+                required
+              ></textarea>
+              <span class="error-msg" id="messageError">Please provide brief details about your inquiry.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Submit Quote Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. COMPLETE FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand-logo">
+            <div class="brand-icon"><i class="fa-solid fa-gem"></i></div>
+            KHEWRA <span>PURE</span>
+          </a>
+          <p class="footer-desc">
+            Direct miners, processors, and global exporters of authentic Himalayan Pink Salt from the Khewra Salt Range, Pakistan. Certified pure, ethically harvested.
+          </p>
+          <div class="social-links">
+            <a href="#contact" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#contact" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#contact" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#contact" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Our Khewra Origin</a></li>
+            <li><a href="#products">Product Catalog</a></li>
+            <li><a href="#benefits">Mineral Benefits</a></li>
+            <li><a href="#wholesale">Private Label OEM</a></li>
+            <li><a href="#contact">Request Bulk Quote</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Product Lines</h4>
+          <ul class="footer-links">
+            <li><a href="#products">Edible Fine & Coarse Salt</a></li>
+            <li><a href="#products">Hand-Carved Salt Lamps</a></li>
+            <li><a href="#products">Culinary Cooking Slabs</a></li>
+            <li><a href="#products">Detox Rose Bath Salts</a></li>
+            <li><a href="#products">Animal Lick Salt Blocks</a></li>
+            <li><a href="#products">25kg / 50kg Export Sacks</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Export Price Index & Updates</h4>
+          <p style="font-size: 0.88rem; color: rgba(255,255,255,0.72);">
+            Subscribe for quarterly FOB container rate updates, seasonal catalog releases, and private-label insights.
+          </p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" required />
+            <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.25rem;">Join</button>
+          </form>
+          <p style="font-size: 0.76rem; color: rgba(255,255,255,0.5); margin-top: 0.75rem;">
+            Certifications: ISO 22000 • HACCP • FDA • Halal • Kosher
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Khewra Pure Salt Exports (Pvt) Ltd. All rights reserved.</span>
+        <span>Harvested in Khewra, Salt Range, Pakistan</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       10. SLIDE-OUT CART / QUOTE LIST DRAWER
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart and Bulk Quote List">
+    <div class="drawer-header">
+      <h3>Your Selection</h3>
+      <button class="close-drawer-btn" id="closeCartBtn" aria-label="Close Drawer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" id="modeRetailBtn">Retail / Sample Order</button>
+      <button class="mode-btn" id="modeBulkBtn">B2B Quote List</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Rendered dynamically via JS -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span id="subtotalLabel">Estimated Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.9rem;" id="drawerHint">
+        Worldwide courier shipping calculated at checkout or proforma invoice.
+      </p>
+      <button class="btn btn-primary" id="checkoutDrawerBtn" style="width: 100%;">
+        <i class="fa-solid fa-check-circle"></i> <span id="checkoutBtnText">Proceed to Sample Checkout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmationModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-icon"><i class="fa-solid fa-check"></i></div>
+      <h3 id="modalTitle" style="font-size: 1.65rem; margin-bottom: 0.65rem;">Inquiry Received!</h3>
+      <p id="modalBody" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.65rem;">
+        Thank you for contacting Khewra Pure. Our export specialist will review your request and respond within 24 hours.
+      </p>
+      <button class="btn btn-primary" id="closeModalBtn" style="width: 100%;">Continue Exploring</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toastNotification" role="status">
+    <i class="fa-solid fa-circle-check" style="color: #F8C8DC;"></i>
+    <span id="toastText">Added to your selection</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT LOGIC (CATALOG, CART DRAWER, FAQ, VALIDATION)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. PRODUCT CATALOG DATA
+         ---------------------------------------------------------------------- */
+      const productsData = [
+        {
+          id: 'edible-pink-salt',
+          category: 'edible',
+          categoryLabel: 'Edible Salt',
+          title: 'Fine & Coarse Edible Pink Salt',
+          description: '100% unrefined food-grade Himalayan crystals optical-sorted for culinary chefs, table grinders, and gourmet retail lines.',
+          image: 'https://images.unsplash.com/photo-1626197031507-c17099753214?auto=format&fit=crop&w=800&q=80',
+          variants: [
+            { label: '500g Pouch', price: 8.50 },
+            { label: '1kg Grinder Jar', price: 14.00 },
+            { label: '5kg Chef Tub', price: 38.00 }
+          ]
+        },
+        {
+          id: 'carved-salt-lamp',
+          category: 'lamps',
+          categoryLabel: 'Salt Lamps',
+          title: 'Natural Carved Himalayan Salt Lamps',
+          description: 'Hand-sculpted from solid Khewra amber-pink salt boulders on a rosewood base with UL/CE certified dimmer cord and warm bulb.',
+          image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80',
+          variants: [
+            { label: '2–3 kg Classic', price: 24.00 },
+            { label: '4–6 kg Medium', price: 36.00 },
+            { label: '7–10 kg Statement', price: 54.00 }
+          ]
+        },
+        {
+          id: 'salt-cooking-slab',
+          category: 'edible',
+          categoryLabel: 'Edible Salt',
+          title: 'Pink Salt Cooking Blocks / Slabs',
+          description: 'Dense, high-purity rectangular grilling slabs that impart subtle mineral seasoning while searing meats, seafood, or chilling sashimi.',
+          image: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80',
+          variants: [
+            { label: '8"×8"×1.5" Slab', price: 29.00 },
+            { label: '12"×8"×2" Grill', price: 42.00 },
+            { label: 'Steel Tray Set', price: 56.00 }
+          ]
+        },
+        {
+          id: 'detox-bath-salt',
+          category: 'bath',
+          categoryLabel: 'Bath & Spa',
+          title: 'Detox Bath Salts & Rose Scrubs',
+          description: 'Mineral-dense Khewra bath crystals infused with organic Damask rose petals and cold-pressed sweet almond oil for deep relaxation.',
+          image: 'https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=800&q=80',
+          variants: [
+            { label: '500g Glass Jar', price: 18.50 },
+            { label: '1kg Spa Refill', price: 28.00 },
+            { label: '5kg Salon Pail', price: 89.00 }
+          ]
+        },
+        {
+          id: 'animal-lick-salt',
+          category: 'wholesale',
+          categoryLabel: 'Wholesale / Industrial',
+          title: 'Compressed Animal Lick Salt Blocks',
+          description: 'Weather-resistant natural mineral lick blocks with center rope hole, engineered for livestock, equine, and dairy nutrition.',
+          image: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80',
+          variants: [
+            { label: '2.5 kg Rope Block', price: 6.50 },
+            { label: '5 kg Cattle Block', price: 11.00 },
+            { label: '100-Block Pallet', price: 490.00 }
+          ]
+        },
+        {
+          id: 'bulk-export-bags',
+          category: 'wholesale',
+          categoryLabel: 'Wholesale / Industrial',
+          title: '25kg / 50kg Bulk Export PP Bags',
+          description: 'Moisture-barrier food-grade woven polypropylene sacks with inner PE liner. Available in extra-fine, fine, coarse, and granular.',
+          image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+          variants: [
+            { label: '25 kg Sample Sack', price: 22.00 },
+            { label: '50 kg Export Sack', price: 39.00 },
+            { label: '1,000 kg Pallet', price: 460.00 }
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. STATE MANAGEMENT
+         ---------------------------------------------------------------------- */
+      let activeFilter = 'all';
+      const selectedVariants = {}; // { productId: variantIndex }
+      productsData.forEach(p => { selectedVariants[p.id] = 0; });
+
+      let cart = []; // [{ key, id, title, variantLabel, price, image, qty }]
+      let drawerMode = 'retail'; // 'retail' | 'bulk'
+
+      /* ----------------------------------------------------------------------
+         3. RENDER PRODUCT CATALOG & FILTERING
+         ---------------------------------------------------------------------- */
+      const productGrid = document.getElementById('productGrid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      function renderProducts() {
+        const filtered = activeFilter === 'all'
+          ? productsData
+          : productsData.filter(item => item.category === activeFilter);
+
+        productGrid.innerHTML = filtered.map(product => {
+          const currentIdx = selectedVariants[product.id] || 0;
+          const activeVariant = product.variants[currentIdx];
+
+          const variantButtonsHtml = product.variants.map((v, idx) => `
+            <button
+              type="button"
+              class="variant-pill ${idx === currentIdx ? 'selected' : ''}"
+              data-product-id="${product.id}"
+              data-variant-idx="${idx}"
+            >
+              ${v.label}
+            </button>
+          `).join('');
+
+          return `
+            <article class="product-card" data-category="${product.category}">
+              <div class="product-img-wrap">
+                <img
+                  src="${product.image}"
+                  alt="${product.title}"
+                  loading="lazy"
+                  onerror="this.src='https://placehold.co/600x450/FDECEF/A84A50?text=Khewra+Pure'"
+                />
+                <span class="product-cat-badge">${product.categoryLabel}</span>
+              </div>
+
+              <div class="product-body">
+                <h3 class="product-title">${product.title}</h3>
+                <p class="product-desc">${product.description}</p>
+
+                <div>
+                  <span class="variant-label">Select Weight / Packaging:</span>
+                  <div class="variant-pills">
+                    ${variantButtonsHtml}
+                  </div>
+                </div>
+
+                <div class="product-footer">
+                  <div class="product-price-wrap">
+                    <small>Est. Unit Price</small>
+                    <div class="product-price">$${activeVariant.price.toFixed(2)}</div>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="add-to-cart-btn"
+                    data-add-id="${product.id}"
+                  >
+                    <i class="fa-solid fa-plus"></i> Add to Selection
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Filter Tab Click Handler
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          renderProducts();
+        });
+      });
+
+      // Delegated Click Handler for Variant Selection & Add to Cart
+      productGrid.addEventListener('click', (e) => {
+        const variantBtn = e.target.closest('.variant-pill');
+        if (variantBtn) {
+          const pId = variantBtn.dataset.productId;
+          const vIdx = parseInt(variantBtn.dataset.variantIdx, 10);
+          selectedVariants[pId] = vIdx;
+          renderProducts();
+          return;
+        }
+
+        const addBtn = e.target.closest('.add-to-cart-btn');
+        if (addBtn) {
+          const pId = addBtn.dataset.addId;
+          addToCart(pId);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. CART / B2B QUOTE DRAWER LOGIC
+         ---------------------------------------------------------------------- */
+      const cartDrawer = document.getElementById('cartDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const openCartBtn = document.getElementById('openCartBtn');
+      const closeCartBtn = document.getElementById('closeCartBtn');
+      const cartItemsContainer = document.getElementById('cartItemsContainer');
+      const cartBadge = document.getElementById('cartBadge');
+      const cartSubtotal = document.getElementById('cartSubtotal');
+      const modeRetailBtn = document.getElementById('modeRetailBtn');
+      const modeBulkBtn = document.getElementById('modeBulkBtn');
+      const subtotalLabel = document.getElementById('subtotalLabel');
+      const drawerHint = document.getElementById('drawerHint');
+      const checkoutBtnText = document.getElementById('checkoutBtnText');
+      const checkoutDrawerBtn = document.getElementById('checkoutDrawerBtn');
+
+      function openDrawer() {
+        cartDrawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        cartDrawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      openCartBtn.addEventListener('click', openDrawer);
+      closeCartBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      function addToCart(productId) {
+        const product = productsData.find(p => p.id === productId);
+        if (!product) return;
+
+        const vIdx = selectedVariants[productId] || 0;
+        const variant = product.variants[vIdx];
+        const key = `${product.id}__${vIdx}`;
+
+        const existing = cart.find(item => item.key === key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            key,
+            id: product.id,
+            title: product.title,
+            variantLabel: variant.label,
+            price: variant.price,
+            image: product.image,
+            qty: 1
+          });
+        }
+
+        renderCart();
+        showToast(`Added "${product.title}" (${variant.label})`);
+      }
+
+      function renderCart() {
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        cartBadge.textContent = totalItems;
+        cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+            <div class="cart-empty">
+              <i class="fa-solid fa-basket-shopping"></i>
+              <h4 style="margin-bottom: 0.4rem;">Your selection list is empty</h4>
+              <p style="font-size: 0.88rem;">Explore our Himalayan salt catalog to add retail samples or bulk export items.</p>
+            </div>
+          `;
+          return;
+        }
+
+        cartItemsContainer.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.title}" />
+            <div class="cart-item-details">
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-variant">Pack: ${item.variantLabel} • $${item.price.toFixed(2)} ea</div>
+              <div class="cart-item-controls">
+                <div class="qty-stepper">
+                  <button type="button" data-action="dec" data-key="${item.key}" aria-label="Decrease quantity">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" data-action="inc" data-key="${item.key}" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" data-action="remove" data-key="${item.key}" style="color: #A84A50; font-size: 0.82rem; font-weight: 600;">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Cart Item Quantity & Remove Events
+      cartItemsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+
+        const key = btn.dataset.key;
+        const action = btn.dataset.action;
+        const itemIndex = cart.findIndex(i => i.key === key);
+        if (itemIndex === -1) return;
+
+        if (action === 'inc') {
+          cart[itemIndex].qty += 1;
+        } else if (action === 'dec') {
+          if (cart[itemIndex].qty > 1) {
+            cart[itemIndex].qty -= 1;
+          } else {
+            cart.splice(itemIndex, 1);
+          }
+        } else if (action === 'remove') {
+          cart.splice(itemIndex, 1);
+        }
+
+        renderCart();
+      });
+
+      // Toggle Retail Sample Order vs B2B Quote List
+      modeRetailBtn.addEventListener('click', () => {
+        drawerMode = 'retail';
+        modeRetailBtn.classList.add('active');
+        modeBulkBtn.classList.remove('active');
+        subtotalLabel.textContent = 'Estimated Subtotal';
+        drawerHint.textContent = 'Worldwide courier shipping calculated at checkout or proforma invoice.';
+        checkoutBtnText.textContent = 'Proceed to Sample Checkout';
+      });
+
+      modeBulkBtn.addEventListener('click', () => {
+        drawerMode = 'bulk';
+        modeBulkBtn.classList.add('active');
+        modeRetailBtn.classList.remove('active');
+        subtotalLabel.textContent = 'Estimated FOB Value';
+        drawerHint.textContent = 'Transfers your selected items directly into the Bulk Quote form.';
+        checkoutBtnText.textContent = 'Transfer List to Bulk Quote Form';
+      });
+
+      checkoutDrawerBtn.addEventListener('click', () => {
+        if (cart.length === 0) {
+          showToast('Please add at least one product first.');
+          return;
+        }
+
+        const summaryLines = cart.map(i => `• ${i.qty}x ${i.title} (${i.variantLabel}) — $${(i.price * i.qty).toFixed(2)}`).join('\n');
+        const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
+
+        if (drawerMode === 'bulk') {
+          closeDrawer();
+          const quoteMsgField = document.getElementById('quoteMessage');
+          const inquirySelect = document.getElementById('inquiryType');
+          inquirySelect.value = 'Wholesale / Bulk Export (1+ Ton)';
+          quoteMsgField.value = `Requested B2B Quote Items:\n${summaryLines}\nEstimated Total: $${total}\n\nDestination Port & Packaging Notes: `;
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          quoteMsgField.focus();
+          showToast('Quote list transferred to inquiry form!');
+        } else {
+          closeDrawer();
+          cart = [];
+          renderCart();
+          openModal(
+            'Sample Order Request Submitted!',
+            `We have logged your sample selection (Est. $${total}). Our dispatch desk will email your DHL/FedEx courier invoice and tracking link shortly.`
+          );
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         5. FAQ ACCORDION
+         ---------------------------------------------------------------------- */
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const questionBtn = item.querySelector('.faq-question');
+        questionBtn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('active');
+          faqItems.forEach(i => {
+            i.classList.remove('active');
+            i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.classList.add('active');
+            questionBtn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. MOBILE MENU & NAVBAR SCROLL EFFECT
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavPanel = document.getElementById('mobileNavPanel');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      const navbar = document.getElementById('navbar');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileNavPanel.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileMenuBtn.innerHTML = isOpen
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNavPanel.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        });
+      });
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         7. B2B CTA PREFILL & CONTACT FORM VALIDATION
+         ---------------------------------------------------------------------- */
+      const prefillB2BBtn = document.getElementById('prefillB2BBtn');
+      prefillB2BBtn.addEventListener('click', () => {
+        document.getElementById('inquiryType').value = 'Private Label / OEM Packaging';
+        const msgBox = document.getElementById('quoteMessage');
+        if (!msgBox.value.trim()) {
+          msgBox.value = 'Interested in Private Label OEM & FOB/CIF Bulk Pricing. Please share your latest export price sheet and packaging catalog.';
+        }
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('fullName').focus();
+      });
+
+      const quoteForm = document.getElementById('quoteForm');
+      quoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameInput = document.getElementById('fullName');
+        const emailInput = document.getElementById('workEmail');
+        const companyInput = document.getElementById('companyCountry');
+        const messageInput = document.getElementById('quoteMessage');
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let isValid = true;
+
+        // Validate Name
+        if (nameInput.value.trim().length < 2) {
+          setFieldError(nameInput, 'nameError', true);
+          isValid = false;
+        } else {
+          setFieldError(nameInput, 'nameError', false);
+        }
+
+        // Validate Email
+        if (!emailRegex.test(emailInput.value.trim())) {
+          setFieldError(emailInput, 'emailError', true);
+          isValid = false;
+        } else {
+          setFieldError(emailInput, 'emailError', false);
+        }
+
+        // Validate Company/Country
+        if (companyInput.value.trim().length < 2) {
+          setFieldError(companyInput, 'companyError', true);
+          isValid = false;
+        } else {
+          setFieldError(companyInput, 'companyError', false);
+        }
+
+        // Validate Message
+        if (messageInput.value.trim().length < 10) {
+          setFieldError(messageInput, 'messageError', true);
+          isValid = false;
+        } else {
+          setFieldError(messageInput, 'messageError', false);
+        }
+
+        if (!isValid) {
+          showToast('Please complete all highlighted fields.');
+          return;
+        }
+
+        const buyerName = nameInput.value.trim();
+        quoteForm.reset();
+
+        openModal(
+          'Bulk Quote Request Sent!',
+          `Thank you, ${buyerName}. Your inquiry has been assigned to our Khewra Export Desk. Expect a comprehensive FOB/CIF quotation and COA dossier within 24 hours.`
+        );
+      });
+
+      function setFieldError(inputEl, errorId, hasError) {
+        const errEl = document.getElementById(errorId);
+        if (hasError) {
+          inputEl.classList.add('invalid');
+          errEl.classList.add('visible');
+        } else {
+          inputEl.classList.remove('invalid');
+          errEl.classList.remove('visible');
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         8. NEWSLETTER SIGNUP, MODAL & TOAST HELPERS
+         ---------------------------------------------------------------------- */
+      const newsletterForm = document.getElementById('newsletterForm');
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailField = document.getElementById('newsletterEmail');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailField.value.trim())) {
+          showToast('Please enter a valid email address.');
+          return;
+        }
+        emailField.value = '';
+        showToast('Subscribed to Khewra Pure quarterly export updates!');
+      });
+
+      const confirmationModal = document.getElementById('confirmationModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function openModal(title, bodyText) {
+        modalTitle.textContent = title;
+        modalBody.textContent = bodyText;
+        confirmationModal.classList.add('open');
+      }
+
+      closeModalBtn.addEventListener('click', () => {
+        confirmationModal.classList.remove('open');
+      });
+
+      confirmationModal.addEventListener('click', (e) => {
+        if (e.target === confirmationModal) {
+          confirmationModal.classList.remove('open');
+        }
+      });
+
+      const toastNotification = document.getElementById('toastNotification');
+      const toastText = document.getElementById('toastText');
+      let toastTimer;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toastNotification.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastNotification.classList.remove('show');
+        }, 3200);
+      }
+
+      // Initial Render
+      renderProducts();
+      renderCart();
+    });
+  </script>
 </body>
 </html>
