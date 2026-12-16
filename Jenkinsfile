@@ -6,6 +6,8 @@ pipeline {
     DOCKER_IMAGE      = 'rayanullah1212/devops-webapp'
     CONTAINER_NAME    = 'devops-webapp'
     DOCKER_SERVER_IP  = '3.107.90.83'
+    HOST_PORT         = '8080'
+    CONTAINER_PORT    = '80'
   }
 
   stages {
@@ -43,7 +45,7 @@ pipeline {
                 echo "${DOCKER_PASS}" | docker login -u "${DOCKER_USER}" --password-stdin &&
                 docker pull ${DOCKER_IMAGE}:latest &&
                 docker rm -f ${CONTAINER_NAME} 2>/dev/null || true &&
-                docker run -d --name ${CONTAINER_NAME} --restart unless-stopped -p 8081:80 ${DOCKER_IMAGE}:latest
+                docker run -d --name ${CONTAINER_NAME} --restart unless-stopped -p ${HOST_PORT}:${CONTAINER_PORT} ${DOCKER_IMAGE}:latest
               '
             """
           }
